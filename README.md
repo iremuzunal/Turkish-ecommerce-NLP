@@ -35,6 +35,31 @@ The SentiTurca dataset card reports accuracy 0.66 and F1 0.64 for BERTurk on thi
 - [ ] Final evaluation on the test set (once)
 - [ ] Results and conclusions
 
+## Baseline results (validation set)
+TF-IDF (word 1-2 grams) + Logistic Regression:
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.62 |
+| Macro F1 | 0.59 |
+| MAE | 0.49 |
+| QWK | 0.78 |
+
+- About 81% of errors are off by one star.
+- The weakest class is 2 stars (F1 0.40), often confused with 1 and 3 stars.
+- The test set has not been used yet.
+
+## Error analysis (validation set)
+Counts: 181 of 1,905 one-star reviews (9.5%) were predicted as 4-5 stars, and 88 of 4,231 five-star reviews (2.1%) were predicted as 1-2 stars.
+
+I read a small sample of misclassified reviews (the first 8 from each of these two groups, plus 10 random two-star reviews) to see where the baseline struggled. This is qualitative and based on few examples.
+
+- Some reviews started with praise but ended with a negative judgment, like "although high quality, I won't buy again."
+- Others praised the product but complained about delivery or packaging.
+- I also saw mistakes on reviews with typos, stretched spellings, idioms, or no obvious sentiment words.
+
+A few ratings were hard to reconcile with the text. One five-star review described a broken product. In another review, the author said they took off two stars, which would suggest three stars, but the label is two stars. For some reviews, I found it hard to tell whether one or two stars was the better fit.
+
 ## Limitations
 - Duplicate checks cover exact matches only.
 - Star ratings are a noisy proxy for sentiment.
