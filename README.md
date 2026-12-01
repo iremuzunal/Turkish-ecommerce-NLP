@@ -29,8 +29,8 @@ The SentiTurca dataset card reports accuracy 0.66 and F1 0.64 for BERTurk on thi
 
 ## Plan
 - [x] Load data and run EDA
-- [ ] TF-IDF + Logistic Regression baseline (validation set)
-- [ ] Error analysis
+- [x] TF-IDF + Logistic Regression baseline (validation set)
+- [x] Error analysis
 - [ ] BERTurk fine-tuning
 - [ ] Final evaluation on the test set (once)
 - [ ] Results and conclusions
